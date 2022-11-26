@@ -1,5 +1,3 @@
-# Does Stable Diffusion use CLIP text encoder correctly?
-
 One fundamental question about Stable Diffusion from my first experience is about the correctness of the usage of the CLIP text encoder.
 
 The CLIP text encoder is a GPT-2 based decoder-only transformer as explained in "[Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/pdf/2103.00020.pdf)". When we usually use a decoder-only transformer as a text encoder, we don't use the entire last hidden layer state as text embeddings, but take only the state at the EOT token.
