@@ -66,4 +66,37 @@ However, it has a clear drawback that not every token is treated equally. Tokens
 
 ## Reversing
 
+Reversing is a simple solution to the drawback of shifting described above. The key idea is to "reverse" the original prompt when generating parallel prompts.
+
+For the "A, B, C" example, the parallel prompt generation goes as follows.
+* ["A", "B", "C"] => "A, B, C"
+* ["B", "C"] => "B, C"
+* ["C"] => "C"
+* ["C", "B", "A"] => "C, B, A"
+* ["B", "A"] => "B, A"
+* ["A"] => "A"
+
+The "reversing" is done between ["A", "B", "C"] and ["C", "B", "A"].
+
 ## Rotating
+
+Rotating is another simple solution to the drawback of shifting described above. The key idea is to "rotate" the comma-separated chunks when shifting.
+
+For the "A, B, C" example, the parallel prompt generation goes as follows.
+* ["A", "B", "C"] => "A, B, C"
+* ["B", "C", "A"] => "B, C, A"
+* ["C", "A", "B"] => "C, A, B"
+
+## Combine reversing and rotating
+
+Reversing and rotating can be applied simultaneously, and it probably makes more sense to use the two together rather than separately.
+
+For the "A, B, C" example, the parallel prompt generation goes as follows.
+* ["A", "B", "C"] => "A, B, C"
+* ["B", "C", "A"] => "B, C, A"
+* ["C", "A", "B"] => "C, A, B"
+* ["C", "B", "A"] => "C, B, A"
+* ["B", "A", "C"] => "B, A, C"
+* ["A", "C", "B"] => "A, C, B"
+
+The computation cost of the operation is O(N) for N = the number of comma-separated chunks in a prompt.
