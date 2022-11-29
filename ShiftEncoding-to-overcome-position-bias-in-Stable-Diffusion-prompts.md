@@ -1,6 +1,6 @@
 # TLDR
 
-ShiftEncoding is a newly proposed way of processing prompts in Stable Diffusion to enable the following features.
+ShiftEncoding is a newly proposed way of processing prompts in Stable Diffusion to enable the following functionalities.
 * Eliminating position bias
 * Long prompts
 * Weighting
@@ -33,11 +33,13 @@ So it is good if we have a way to support long prompts and weighting in a positi
 
 # Approach
 
-The basic idea here is to average embeddings of prompts with the same words but in different orders. In the example above, we will get less position biased embedding by taking average of the two prompts: "black dog, white cat, blue sky and mountain, near a big tree" and "blue sky and mountain, near a big tree, black dog, white cat."
+The basic idea here is to average embeddings of prompts with the same words but in different orders (namely, parallel prompts). In the example above, we will get less position biased embedding by taking average of the two prompts: "black dog, white cat, blue sky and mountain, near a big tree" and "blue sky and mountain, near a big tree, black dog, white cat."
 
 However, the example above is ad-hoc, so we'd like to have more systematic way to average embeddings. The key concepts are three points: shifting, reversing and rotating.
 
 ## Shifting
+
+Shifting is the most fundamental idea to generate parallel prompts systematically.
 
 ## Reversing
 
