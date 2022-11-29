@@ -1,3 +1,5 @@
+(This document isn't finished yet.)
+
 # TLDR
 
 ShiftEncoding is a newly proposed way of processing prompts in Stable Diffusion to enable the following functionalities.
@@ -39,7 +41,28 @@ However, the example above is ad-hoc, so we'd like to have more systematic way t
 
 ## Shifting
 
-Shifting is the most fundamental idea to generate parallel prompts systematically.
+Shifting is the most fundamental idea to generate parallel prompts systematically although this doesn't work well alone and is necessary to be combined with reversing and/or rotating.
+
+First, a prompt is given as a comma separated text, such as "black dog, white cat, blue sky and mountain, near a big tree." For the convenience of explanation, I will use "A, B, C" as an example prompt for the entire section.
+
+The prompt is split with comma and all the leading and trailing spaces are removed: e.g., "A, B, C" => ["A", "B", "C"].
+
+Then, the list is "shifted" and joined with spaces to give parallel prompts as follows.
+* ["A", "B", "C"] => "A, B, C"
+* ["B", "C"] => "B, C"
+* ["C"] => "C"
+
+For the example of "black dog, white cat, blue sky and mountain, near a big tree," the shift operation is done like this.
+* ["black dog", "white cat", "blue sky and mountain", "near a big tree"] => "black dog, white cat, blue sky and mountain, near a big tree"
+* ["white cat", "blue sky and mountain", "near a big tree"] => "white cat, blue sky and mountain, near a big tree"
+* ["blue sky and mountain", "near a big tree"] => "blue sky and mountain, near a big tree"
+* ["near a big tree"] => "near a big tree"
+
+Finally, we compute embedding for each parallel prompt and average over all the embeddings to generate a final single embedding to be used for a image generation task.
+
+This operation completely work with long prompts if we just allow truncation for parallel prompts longer than 77 tokens because all the tokens will eventually be included in the final embedding unless the comma-separated chunks are longer than 77 tokens.
+
+However, it has a clear drawback that not every token is treated equally. Tokens at the start appear less while tokens at the end appear more. To cope with it, this should be used in combination with reversing and/or rotating that are explained in the next subsections.
 
 ## Reversing
 
