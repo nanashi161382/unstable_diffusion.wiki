@@ -100,3 +100,9 @@ For the "A, B, C" example, the parallel prompt generation goes as follows.
 * ["A", "C", "B"] => "A, C, B"
 
 The computation cost of the operation is O(N) for N = the number of comma-separated chunks in a prompt.
+
+Here is the example of a generated image with shifting-reversing-rotating for the example prompt "black dog, white cat, blue sky and mountain, near a big tree."
+
+| Shifting, reversing and rotating are applied together. |
+|---|
+| ![dog_mount_0_9023478](https://user-images.githubusercontent.com/118838049/204672367-14448c14-75b5-476e-83c3-551b5c14c309.png) |
