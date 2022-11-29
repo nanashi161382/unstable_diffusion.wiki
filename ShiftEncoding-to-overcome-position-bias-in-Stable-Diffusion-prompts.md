@@ -15,7 +15,7 @@ For example, I compared the two prompts that are the same except for the order o
 1. black dog, white cat, blue sky and mountain, near a big tree
 1. blue sky and mountain, near a big tree, black dog, white cat
 
-These prompts generated the following images. They show that phrases at the start of a prompt affect more than those at the end of the prompt.
+These prompts generated the following images. They show that words at the start of a prompt affect more than those at the end of the prompt.
 
 | black dog, white cat, blue sky and mountain, near a big tree | blue sky and mountain, near a big tree, black dog, white cat |
 |---|---|
@@ -30,3 +30,15 @@ The CLIP text encoder in Stable Diffusion only accepts up to 77 tokens including
 Another merit of this custom pipeline is to offer an interesting new feature to Stable Diffusion; i.e., weighting. But, again, the custom pipeline's implementation is just to multiply the weights of corresponding tokens regardless of the fact that the embedding vector should contain info from all the preceding tokens, not only the token at the position.
 
 So it is good if we have a way to support long prompts and weighting in a position neutral way.
+
+# Approach
+
+The basic idea here is to average embeddings of prompts with the same words but in different orders. In the example above, we will get less position biased embedding by taking average of the two prompts: "black dog, white cat, blue sky and mountain, near a big tree" and "blue sky and mountain, near a big tree, black dog, white cat."
+
+However, the example above is ad-hoc, so we'd like to have more systematic way to average embeddings. The key concepts are three points: shifting, reversing and rotating.
+
+## Shifting
+
+## Reversing
+
+## Rotating
