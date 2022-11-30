@@ -118,6 +118,10 @@ Here I am proposing three methods.
 
 ## Weighting
 
+Embedding for text in Stable Diffusion is a list of number lists. Each number list corresponds to each token in a prompt, and is considered to represent the meaning of the token. In reality, because of the reason described in "[Does Stable Diffusion use CLIP text encoder correctly?](https://github.com/nanashi161382/unstable_diffusion/wiki/Does-Stable-Diffusion-use-CLIP-text-encoder-correctly%3F)," the number list does not exclusively represent the corresponding token, but it is still mostly true.
+
+Weighting is an idea to apply weights to the number lists to focus on higher weighted words/phrases.
+
 ## Repeating
 
 ## Anchoring
