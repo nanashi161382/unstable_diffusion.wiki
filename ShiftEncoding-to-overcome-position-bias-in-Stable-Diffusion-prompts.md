@@ -159,3 +159,10 @@ For the "A, B, C, D" example, if "A" is emphasized, shifting generates the follo
 * "A D C B"
 * "A C B D"
 * "A B D C"
+
+
+Here are examples of "black dog, white cat, blue sky and mountain, near a big tree" with applying anchoring to first phrases.
+
+| anchor "black dog" | anchor "black dog" and "white cat" |
+|---|---|
+| ![dog_mount_1_9023478](https://user-images.githubusercontent.com/118838049/204843237-3a4e00f6-d07c-4d8b-a189-5e5e1cee4c11.png) | ![dog_mount_2_9023478](https://user-images.githubusercontent.com/118838049/204843291-bb74bd6a-5f1b-487c-9aa2-430f84bee20d.png) |
