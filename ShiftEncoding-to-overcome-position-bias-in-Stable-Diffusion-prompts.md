@@ -43,7 +43,7 @@ However, the example above is ad-hoc, so we'd like to have more systematic way t
 
 Shifting is the most fundamental idea to generate parallel prompts systematically although this doesn't work well alone and is necessary to be combined with reversing and/or rotating.
 
-First, a prompt is given as a comma separated text, such as "black dog, white cat, blue sky and mountain, near a big tree." For the convenience of explanation, I will use "A, B, C" as an example prompt for the entire section.
+First, a prompt is given as a comma separated text, such as "black dog, white cat, blue sky and mountain, near a big tree." For the convenience of explanation, I will use "A, B, C" as an example prompt for the entire document.
 
 The prompt is split with comma and all the leading and trailing spaces are removed: e.g., "A, B, C" => ["A", "B", "C"].
 
