@@ -48,14 +48,14 @@ First, a prompt is given as a comma separated text, such as "black dog, white ca
 The prompt is split with comma and all the leading and trailing spaces are removed: e.g., "A, B, C" => ["A", "B", "C"].
 
 Then, the list is "shifted" and joined with spaces to give parallel prompts as follows.
-* ["A", "B", "C"] => "A, B, C"
-* ["B", "C"] => "B, C"
+* ["A", "B", "C"] => "A B C"
+* ["B", "C"] => "B C"
 * ["C"] => "C"
 
 For the example of "black dog, white cat, blue sky and mountain, near a big tree," the shift operation is done like this.
-* ["black dog", "white cat", "blue sky and mountain", "near a big tree"] => "black dog, white cat, blue sky and mountain, near a big tree"
-* ["white cat", "blue sky and mountain", "near a big tree"] => "white cat, blue sky and mountain, near a big tree"
-* ["blue sky and mountain", "near a big tree"] => "blue sky and mountain, near a big tree"
+* ["black dog", "white cat", "blue sky and mountain", "near a big tree"] => "black dog white cat blue sky and mountain near a big tree"
+* ["white cat", "blue sky and mountain", "near a big tree"] => "white cat blue sky and mountain near a big tree"
+* ["blue sky and mountain", "near a big tree"] => "blue sky and mountain near a big tree"
 * ["near a big tree"] => "near a big tree"
 
 Finally, we compute embedding for each parallel prompt and average over all the embeddings to generate a final single embedding to be used for a image generation task.
@@ -69,11 +69,11 @@ However, it has a clear drawback that not every token is treated equally. Tokens
 Reversing is a simple solution to the drawback of shifting described above. The key idea is to "reverse" the original prompt when generating parallel prompts.
 
 For the "A, B, C" example, the parallel prompt generation goes as follows.
-* ["A", "B", "C"] => "A, B, C"
-* ["B", "C"] => "B, C"
+* ["A", "B", "C"] => "A B C"
+* ["B", "C"] => "B C"
 * ["C"] => "C"
-* ["C", "B", "A"] => "C, B, A"
-* ["B", "A"] => "B, A"
+* ["C", "B", "A"] => "C B A"
+* ["B", "A"] => "B A"
 * ["A"] => "A"
 
 The "reversing" is done between ["A", "B", "C"] and ["C", "B", "A"].
@@ -83,21 +83,21 @@ The "reversing" is done between ["A", "B", "C"] and ["C", "B", "A"].
 Rotating is another simple solution to the drawback of shifting described above. The key idea is to "rotate" the comma-separated chunks when shifting.
 
 For the "A, B, C" example, the parallel prompt generation goes as follows.
-* ["A", "B", "C"] => "A, B, C"
-* ["B", "C", "A"] => "B, C, A"
-* ["C", "A", "B"] => "C, A, B"
+* ["A", "B", "C"] => "A B C"
+* ["B", "C", "A"] => "B C A"
+* ["C", "A", "B"] => "C A B"
 
 ## Combine reversing and rotating
 
 Reversing and rotating can be applied simultaneously, and it probably makes more sense to use the two together rather than separately.
 
 For the "A, B, C" example, the parallel prompt generation goes as follows.
-* ["A", "B", "C"] => "A, B, C"
-* ["B", "C", "A"] => "B, C, A"
-* ["C", "A", "B"] => "C, A, B"
-* ["C", "B", "A"] => "C, B, A"
-* ["B", "A", "C"] => "B, A, C"
-* ["A", "C", "B"] => "A, C, B"
+* ["A", "B", "C"] => "A B C"
+* ["B", "C", "A"] => "B C A"
+* ["C", "A", "B"] => "C A B"
+* ["C", "B", "A"] => "C B A"
+* ["B", "A", "C"] => "B A C"
+* ["A", "C", "B"] => "A C B"
 
 The computation cost of the operation is O(N) for N = the number of comma-separated chunks in a prompt.
 
@@ -107,7 +107,7 @@ Here is the example of a generated image with shifting-reversing-rotating for th
 |---|
 | ![dog_mount_0_9023478](https://user-images.githubusercontent.com/118838049/204672367-14448c14-75b5-476e-83c3-551b5c14c309.png) |
 
-# Approach to emphasizing
+# Approach to emphasizing words/phrases
 
 How to emphasize certain words/phrases in prompts is an important topic. Weighting in [Long Prompt Weighting Stable Diffusion](https://github.com/huggingface/diffusers/tree/main/examples/community#long-prompt-weighting-stable-diffusion) is one such way that is widely accepted in the Stable Diffusion community. But we aren't necessarily restricted to it.
 
@@ -120,8 +120,30 @@ Here I am proposing three methods.
 
 Embedding for text in Stable Diffusion is a list of number lists. Each number list corresponds to each token in a prompt, and is considered to represent the meaning of the token. In reality, because of the reason described in "[Does Stable Diffusion use CLIP text encoder correctly?](https://github.com/nanashi161382/unstable_diffusion/wiki/Does-Stable-Diffusion-use-CLIP-text-encoder-correctly%3F)," the number list does not exclusively represent the corresponding token, but it is still mostly true.
 
-Weighting is an idea to apply weights to the number lists to focus on higher weighted words/phrases.
+Weighting is a technique to apply weights to the number lists to focus on higher weighted words/phrases. When we use weighting with shifting, the weights should also be shifted along with the prompt.
+
+For the "A, B, C" example, if "B" is emphasized, shifting generates the following parallel prompts (bold part is emphasized):
+* "A **B** C"
+* "**B** C A"
+* "C A **B**"
+* "C **B** A"
+* "**B** A C"
+* "A C **B**"
 
 ## Repeating
 
+Repeating is another simple technique to emphasize part of a prompt. We can just repeat the same words/phrases multiple times when we want to emphasize them.
+
+For the "A, B, C" example, if "B" is emphasized, the prompt becomes "A B B C" first and the modified prompt is fed into shifting.
+
 ## Anchoring
+
+Anchoring is a special technique only available when we use shifting. It is to keep the position of anchored words/phrases at the initial position during shifting. This is especially meaningful when the anchored words/phrases are at the start of a prompt because as you can see in the example in the "Background" section, words/phrases at the start of a prompt tend to appear strongly in the generated image.
+
+For the "A, B, C, D" example, if "A" is emphasized, shifting generates the following parallel prompts:
+* "A B C D"
+* "A C D B"
+* "A D B C"
+* "A D C B"
+* "A C B D"
+* "A B D C"
