@@ -171,10 +171,26 @@ Here are examples of "black dog, white cat, blue sky and mountain, near a big tr
 
 To make the new encoding easy to use, a simple and intuitive syntax is desirable. Here is my proposal.
 * A prompt can be separated by "," into chunks.
+  * Leading and trailing spaces (including new lines) in each chunk are removed.
+  * Empty chunks are ignored.
 * A chunk can be annotated by a weight and/or a repeat
   * ":" and a following number indicates a weight. Example: ":1.5"
   * "*" and a following number indicates a repeat. Example: "*2"
-* TBD: Anchoring
+* The anchored part and the unanchored part are separated by ">>>".
+  * Surrounding commas around ">>>" are ignored.
+
+Here are valid examples.
+* black dog, white cat **:1.5**, blue sky and mountain, near a big tree
+* black dog, white cat ***2**, blue sky and mountain, near a big tree
+* black dog, white cat **:1.5** ***2**, blue sky and mountain, near a big tree
+* black dog, white cat **>>>** blue sky and mountain, near a big tree
+* black dog, white cat, **>>>**, blue sky and mountain, near a big tree
+* black dog **:1.5**, white cat ***2**, **>>>** blue sky and mountain **:3** ***2**, near a big tree
+* black dog,  
+  white cat **:1.5**,  
+  **>>>**  
+  blue sky and mountain ***2**,  
+  near a big tree,
 
 # Further discussion
 
