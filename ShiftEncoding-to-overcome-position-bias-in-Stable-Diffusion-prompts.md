@@ -166,3 +166,18 @@ Here are examples of "black dog, white cat, blue sky and mountain, near a big tr
 | anchor "black dog" | anchor "black dog" and "white cat" |
 |---|---|
 | ![dog_mount_1_9023478](https://user-images.githubusercontent.com/118838049/204843237-3a4e00f6-d07c-4d8b-a189-5e5e1cee4c11.png) | ![dog_mount_2_9023478](https://user-images.githubusercontent.com/118838049/204843291-bb74bd6a-5f1b-487c-9aa2-430f84bee20d.png) |
+
+# Prompt syntax
+
+To make the new encoding easy to use, a simple and intuitive syntax is desirable. Here is my proposal.
+* A prompt can be separated by "," into chunks.
+* A chunk can be annotated by a weight and/or a repeat
+  * ":" and a following number indicates a weight. Example: ":1.5"
+  * "*" and a following number indicates a repeat. Example: "*2"
+* TBD: Anchoring
+
+# Further discussion
+
+## Convolution to weights
+
+## Stability
