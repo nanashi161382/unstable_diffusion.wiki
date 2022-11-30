@@ -4,8 +4,8 @@
 
 ShiftEncoding is a newly proposed way of processing prompts in Stable Diffusion to enable the following functionalities.
 * Eliminating position bias
-* Long prompts
-* Weighting
+* Dealing with long prompts
+* Emphasizing words/phrases
 
 # Background
 
@@ -33,7 +33,7 @@ Another merit of this custom pipeline is to offer an interesting new feature to 
 
 So it is good if we have a way to support long prompts and weighting in a position neutral way.
 
-# Approach
+# Approach to position bias and long prompts
 
 The basic idea here is to average embeddings of prompts with the same words but in different orders (namely, parallel prompts). In the example above, we will get less position biased embedding by taking average of the two prompts: "black dog, white cat, blue sky and mountain, near a big tree" and "blue sky and mountain, near a big tree, black dog, white cat."
 
@@ -106,3 +106,18 @@ Here is the example of a generated image with shifting-reversing-rotating for th
 | Shifting, reversing and rotating are applied together. |
 |---|
 | ![dog_mount_0_9023478](https://user-images.githubusercontent.com/118838049/204672367-14448c14-75b5-476e-83c3-551b5c14c309.png) |
+
+# Approach to emphasizing
+
+How to emphasize certain words/phrases in prompts is an important topic. Weighting in [Long Prompt Weighting Stable Diffusion](https://github.com/huggingface/diffusers/tree/main/examples/community#long-prompt-weighting-stable-diffusion) is one such way that is widely accepted in the Stable Diffusion community. But we aren't necessarily restricted to it.
+
+Here I am proposing three methods.
+* Weighting
+* Repeating
+* Anchoring
+
+## Weighting
+
+## Repeating
+
+## Anchoring
