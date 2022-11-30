@@ -130,11 +130,23 @@ For the "A, B, C" example, if "B" is emphasized, shifting generates the followin
 * "**B** A C"
 * "A C **B**"
 
+Here are examples of "black dog, white cat, blue sky and mountain, near a big tree" with applying weighting to "black dog."
+
+| weight = 1.5 | weight = 2.5 |
+|---|---|
+| ![dog_mount_7_9023478](https://user-images.githubusercontent.com/118838049/204831906-65d2e5f2-60b2-4ba3-9547-306cdaabf60c.png) | ![dog_mount_1_9023478](https://user-images.githubusercontent.com/118838049/204832042-27938ac2-26f9-46de-b0ce-89da445c3268.png) |
+
 ## Repeating
 
 Repeating is another simple technique to emphasize part of a prompt. We can just repeat the same words/phrases multiple times when we want to emphasize them.
 
 For the "A, B, C" example, if "B" is emphasized, the prompt becomes "A B B C" first and the modified prompt is fed into shifting.
+
+Here are examples of "black dog, white cat, blue sky and mountain, near a big tree" with applying repeating to "black dog."
+
+| repeat = 2 | repeat = 3 |
+|---|---|
+| ![dog_mount_5_9023478](https://user-images.githubusercontent.com/118838049/204832643-e1c1fa01-2866-4905-98c6-60df7c607861.png) | ![dog_mount_6_9023478](https://user-images.githubusercontent.com/118838049/204832724-9ecaf268-e545-488c-980e-6810fea87337.png) |
 
 ## Anchoring
 
