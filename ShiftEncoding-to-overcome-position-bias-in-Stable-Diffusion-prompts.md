@@ -1,11 +1,11 @@
-(This document isn't finished yet.)
-
 # TLDR
 
 ShiftEncoding is a newly proposed way of processing prompts in Stable Diffusion to enable the following functionalities.
 * Eliminating position bias
 * Dealing with long prompts
 * Emphasizing words/phrases
+
+This feature is fully supported by [Unstable Diffusion v2.0](https://github.com/nanashi161382/unstable_diffusion/tree/v2.0) or later.
 
 # Background
 
