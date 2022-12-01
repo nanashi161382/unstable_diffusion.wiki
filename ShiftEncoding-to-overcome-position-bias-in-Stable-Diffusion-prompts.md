@@ -200,11 +200,16 @@ Here are valid examples.
 
 ## Considering effect on embedding from preceding tokens
 
-Because of the reason described in "[Does Stable Diffusion use CLIP text encoder correctly?](https://github.com/nanashi161382/unstable_diffusion/wiki/Does-Stable-Diffusion-use-CLIP-text-encoder-correctly%3F)," embedding at a certain position is affected by preceding tokens. With shifting and reversing, the effect is cancelled to some extent, but we still expect to see some effect remaining, such as in applying weighting. For example, if we remove all embeddings except the embedding at the EOT token (which is considered not associated with any words in a prompt), it still generates a meaningful image emphasizing on the words appear towards the end of the prompt.
+Because of the reason described in "[Does Stable Diffusion use CLIP text encoder correctly?](https://github.com/nanashi161382/unstable_diffusion/wiki/Does-Stable-Diffusion-use-CLIP-text-encoder-correctly%3F)," embedding at a certain position is affected by preceding tokens. With shifting and reversing, the effect is cancelled to some extent, but we still expect to see some effect remaining, such as in applying weighting. For example, if we remove all embeddings except the embedding at the EOT token (which is considered not associated with any words in a prompt), it still generates a meaningful image that emphasizes on the words appearing towards the end of the prompt. (See the examples below)
 
 One idea to this is that in weighting, we may want to compute a convolution of weights by a certain vector, such as [0.7, 0.23, 0.07], that represents how much a token affects on embeddings for later tokens.
 
 Still, there are no definitive results from any attempts to deal with the issue except for shifting and reversing yet.
+
+| Only with the EOT embedding | Only with the EOT embedding |
+|---|---|
+| "black dog, white cat, **blue sky and mountain, near a big tree**" | "blue sky and mountain, near a big tree, **black dog, white cat**" |
+| ![dog_mount_10_9023478](https://user-images.githubusercontent.com/118838049/205055195-c56d07c5-b269-4c21-b93f-5ddb7baa205b.png) | ![dog_mount_13_9023478](https://user-images.githubusercontent.com/118838049/205054499-5aa51dd3-8216-4eda-ae3e-3a5eaaf2d47f.png) |
 
 ## Stability against subtle changes on prompts
 
