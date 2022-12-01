@@ -25,27 +25,27 @@ These prompts generated the following images. They show that words at the start 
 
 ## Max length & weighting
 
-The CLIP text encoder in Stable Diffusion only accepts up to 77 tokens including SOT and EOT tokens. So effectively the prompt is limited to only less than 75 words at most because CLIP uses BPE (sub-word tokenization).
+The CLIP text encoder in Stable Diffusion only accepts up to 77 tokens including SOT and EOT tokens. So effectively the prompt is limited to only 75 words or even less because CLIP uses BPE (sub-word tokenization).
 
-[Long Prompt Weighting Stable Diffusion](https://github.com/huggingface/diffusers/tree/main/examples/community#long-prompt-weighting-stable-diffusion) is there to offers a way to cope with this limitation, but it is still affected by the position bias problem, or even worse because it splits a long prompt in the middle and encodes them as separate prompts if it is longer than the limit.
+[Long Prompt Weighting Stable Diffusion](https://github.com/huggingface/diffusers/tree/main/examples/community#long-prompt-weighting-stable-diffusion) is there to offers a way to cope with this limitation, but it is still affected by the position bias problem, or even worse because it splits a long prompt in the middle and encodes them as separate prompts if the original prompt is longer than the limit.
 
-Another merit of this custom pipeline is to offer an interesting new feature to Stable Diffusion; i.e., weighting. But, again, the custom pipeline's implementation is just to multiply the weights of corresponding tokens regardless of the fact that the embedding vector should contain info from all the preceding tokens, not only the token at the position.
+There is another notable merit in this custom pipeline that provides an interesting new feature to Stable Diffusion; i.e., weighting. But, again, this custom pipeline's implementation is just to multiply the embeddings of corresponding tokens with the given weights regardless of the fact that the embedding vector should contain info from all the preceding tokens, not only the token at the position.
 
 So it is good if we have a way to support long prompts and weighting in a position neutral way.
 
 # Approach to position bias and long prompts
 
-The basic idea here is to average embeddings of prompts with the same words but in different orders (namely, parallel prompts). In the example above, we will get less position biased embedding by taking average of the two prompts: "black dog, white cat, blue sky and mountain, near a big tree" and "blue sky and mountain, near a big tree, black dog, white cat."
+The basic idea here is to average embeddings of prompts with the same words but in different orders (that I call as "parallel prompts" from now on). In the example above, we will get less position biased embedding by taking average of the two prompts: "black dog, white cat, blue sky and mountain, near a big tree" and "blue sky and mountain, near a big tree, black dog, white cat."
 
-However, the example above is ad-hoc, so we'd like to have more systematic way to average embeddings. The key concepts are three points: shifting, reversing and rotating.
+However, the way of talking the average of the example above is ad-hoc, so we'd like to have a more systematic way to average embeddings. The key concept here consists of three points: shifting, reversing and rotating.
 
 ## Shifting
 
-Shifting is the most fundamental idea to generate parallel prompts systematically although this doesn't work well alone and is necessary to be combined with reversing and/or rotating.
+Shifting is the most fundamental idea to generate parallel prompts systematically although this doesn't work well alone and is necessary to be combined with reversing and/or rotating explained later.
 
 First, a prompt is given as a comma separated text, such as "black dog, white cat, blue sky and mountain, near a big tree." For the convenience of explanation, I will use "A, B, C" as an example prompt for the entire document.
 
-The prompt is split with comma and all the leading and trailing spaces are removed: e.g., "A, B, C" => ["A", "B", "C"].
+The prompt is split with comma and all the leading and trailing spaces of each chunk are removed: e.g., "A, B, C" => ["A", "B", "C"].
 
 Then, the list is "shifted" and joined with spaces to give parallel prompts as follows.
 * ["A", "B", "C"] => "A B C"
@@ -60,7 +60,7 @@ For the example of "black dog, white cat, blue sky and mountain, near a big tree
 
 Finally, we compute embedding for each parallel prompt and average over all the embeddings to generate a final single embedding to be used for a image generation task.
 
-This operation completely work with long prompts if we just allow truncation for parallel prompts longer than 77 tokens because all the tokens will eventually be included in the final embedding unless the comma-separated chunks are longer than 77 tokens.
+This operation completely works well with long prompts if we just allow truncation for parallel prompts longer than 77 tokens because all the tokens will eventually be included in the final embedding unless the comma-separated chunks are longer than 77 tokens.
 
 However, it has a clear drawback that not every token is treated equally. Tokens at the start appear less while tokens at the end appear more. To cope with it, this should be used in combination with reversing and/or rotating that are explained in the next subsections.
 
@@ -118,7 +118,7 @@ Here I am proposing three methods.
 
 ## Weighting
 
-Embedding for text in Stable Diffusion is a list of number lists. Each number list corresponds to each token in a prompt, and is considered to represent the meaning of the token. In reality, because of the reason described in "[Does Stable Diffusion use CLIP text encoder correctly?](https://github.com/nanashi161382/unstable_diffusion/wiki/Does-Stable-Diffusion-use-CLIP-text-encoder-correctly%3F)," the number list does not exclusively represent the corresponding token, but it is still mostly true.
+Embedding for text in Stable Diffusion is a list of number lists. Each number list corresponds to each token in a prompt, and is considered to represent the meaning of the token. In reality, because of the reason described in "[Does Stable Diffusion use CLIP text encoder correctly?](https://github.com/nanashi161382/unstable_diffusion/wiki/Does-Stable-Diffusion-use-CLIP-text-encoder-correctly%3F)," the number list does not exclusively represent the corresponding token, but it is still considered to be mostly true.
 
 Weighting is a technique to apply weights to the number lists to focus on higher weighted words/phrases. When we use weighting with shifting, the weights should also be shifted along with the prompt.
 
