@@ -200,4 +200,24 @@ Here are valid examples.
 
 ## Considering effect on embedding from preceding tokens
 
-## Stability against subtle changes on prompts
+Because of the reason described in "[Does Stable Diffusion use CLIP text encoder correctly?](https://github.com/nanashi161382/unstable_diffusion/wiki/Does-Stable-Diffusion-use-CLIP-text-encoder-correctly%3F)," embedding on a certain position is affected by preceding tokens. With shifting and reversing, the effect is cancelled to some extent, but we still expect to see some effect remaining. For example, if we remove all embeddings except the embedding at the EOT token (which is considered not associated with any words in a prompt), it still generates a meaningful image emphasizing on the words appear towards the end of the prompt.
+
+One idea to this is that in weighting, we may want to compute a convolution of weights with a certain vector, such as [0.7, 0.23, 0.07], that represents how much a token affects on embeddings for later tokens.
+
+Still, there are no definitive results from any attempts except for shifting and reversing yet.
+
+## Robustness against subtle changes on prompts
+
+The image generation is very sensitive to subtle change on the prompt. Here are some of such examples both for the normal encoding and the new shift encoding.
+
+| Normal encoding with commas | Normal encoding without commas |
+|---|---|
+| "black dog, white cat, blue sky and mountain, near a big tree" | "black dog white cat blue sky and mountain near a big tree" |
+| ![dog_mount_9_9023478](https://user-images.githubusercontent.com/118838049/204559648-780049cb-db92-43c7-9cd8-2c80418391d1.png) | ![dog_mount_4_9023478](https://user-images.githubusercontent.com/118838049/204945101-7565f50f-dcaa-4928-b3b5-5e241b6645da.png) |
+
+| Shift encoding with weight = 2.4 | Shift encoding with weight = 2.5 |
+|---|---|
+| "black dog :2.4, white cat, blue sky and mountain, near a big tree" | "black dog :2.5, white cat, blue sky and mountain, near a big tree" |
+| ![dog_mount_4_9023478](https://user-images.githubusercontent.com/118838049/204946031-9f63be90-db93-4374-b9bb-c8db6c5b2df7.png) | ![dog_mount_1_9023478](https://user-images.githubusercontent.com/118838049/204832042-27938ac2-26f9-46de-b0ce-89da445c3268.png) |
+
+The new shift encoding is expected to mitigate some of such sensitivities such as against ordering and commas, but not all of them. Robustness against prompt changes is still remaining as a big issue.
