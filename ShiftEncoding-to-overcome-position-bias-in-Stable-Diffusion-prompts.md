@@ -206,7 +206,7 @@ One idea to this is that in weighting, we may want to compute a convolution of w
 
 Still, there are no definitive results from any attempts except for shifting and reversing yet.
 
-## Robustness against subtle changes on prompts
+## Stability against subtle changes on prompts
 
 The image generation is very sensitive to subtle change on the prompt. Here are some of such examples both for the normal encoding and the new shift encoding.
 
@@ -220,4 +220,4 @@ The image generation is very sensitive to subtle change on the prompt. Here are 
 | "black dog :2.4, white cat, blue sky and mountain, near a big tree" | "black dog :2.5, white cat, blue sky and mountain, near a big tree" |
 | ![dog_mount_4_9023478](https://user-images.githubusercontent.com/118838049/204946031-9f63be90-db93-4374-b9bb-c8db6c5b2df7.png) | ![dog_mount_1_9023478](https://user-images.githubusercontent.com/118838049/204832042-27938ac2-26f9-46de-b0ce-89da445c3268.png) |
 
-The new shift encoding is expected to mitigate some of such sensitivities such as against ordering and commas, but not all of them. Robustness against prompt changes is still remaining as a big issue.
+The new shift encoding is expected to mitigate some of such sensitivities such as against ordering and commas, but not all of them. Stability against prompt changes is still remaining as a big issue.
