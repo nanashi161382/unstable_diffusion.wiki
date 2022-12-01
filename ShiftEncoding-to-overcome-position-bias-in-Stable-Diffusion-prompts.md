@@ -178,22 +178,26 @@ To make the new encoding easy to use, a simple and intuitive syntax is desirable
   * "*" and a following number indicates a repeat. Example: "*2"
 * The anchored part and the unanchored part are separated by ">>>".
   * Surrounding commas around ">>>" are ignored.
+  * Entire prompt is unanchored if ">>>" is not included or at the start.
+  * Entire prompt is anchored if ">>>" is at the end.
 
 Here are valid examples.
+* black dog, white cat, blue sky and mountain, near a big tree
 * black dog, white cat **:1.5**, blue sky and mountain, near a big tree
 * black dog, white cat ***2**, blue sky and mountain, near a big tree
 * black dog, white cat **:1.5** ***2**, blue sky and mountain, near a big tree
 * black dog, white cat **>>>** blue sky and mountain, near a big tree
+* black dog, white cat, blue sky and mountain, near a big tree **>>>**
 * black dog, white cat, **>>>**, blue sky and mountain, near a big tree
 * black dog **:1.5**, white cat ***2**, **>>>** blue sky and mountain **:3** ***2**, near a big tree
-* black dog,  
-  white cat **:1.5**,  
+* black dog **:1.5**,  
+  white cat ***2**,  
   **>>>**  
-  blue sky and mountain ***2**,  
+  blue sky and mountain **:3** ***2**,  
   near a big tree,
 
-# Further discussion
+# Future work
 
-## Convolution to weights
+## Considering effect on embedding from preceding tokens
 
-## Stability
+## Stability against subtle changes on prompts
