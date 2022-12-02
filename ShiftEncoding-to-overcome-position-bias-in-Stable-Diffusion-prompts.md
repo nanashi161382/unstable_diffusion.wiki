@@ -105,7 +105,7 @@ Here is the example of a generated image with shifting-reversing-rotating for th
 
 | Shifting, reversing and rotating are applied together. |
 |---|
-| ![dog_mount_0_9023478](https://user-images.githubusercontent.com/118838049/204672367-14448c14-75b5-476e-83c3-551b5c14c309.png) |
+| ![dog_mount_3_9023478](https://user-images.githubusercontent.com/118838049/205325251-7515f651-5625-4d60-85af-fdf2a0b02102.png) |
 
 # Approach to emphasizing words/phrases
 
