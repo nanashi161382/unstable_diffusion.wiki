@@ -76,6 +76,12 @@ Here changing SOT causes a dramatic change in the image generation. Multiplying 
 
 As mentioned in the background section, the embedding vector for SOT is always the same for any input texts, and thus considered to be meaningless or unnecessary for a model. But in reality, it behaves as a key to generate better quality images. Why?
 
-Here are my hypothesis.
+Here is my hypothesis.
 
 It is partly because of how CFG works. CFG guides image generation so as to move further away from the unconditioned image, so theoretically, if the unconditioned image is more broken, the image generation is guided towards a more "unbroken" image.
+
+SOT is the fixed input to the image generation model, so it is possible that all the common aspects of every training example are associated with the fixed input, SOT. And the common aspects are likely to be things that make images reasonable to humans. So changing SOT makes images "unreasonable" to humans, and thus better for unconditioned images.
+
+## What is the best SOT embedding vector for negative prompts?
+
+Multiplying by 0.6 seems a reasonable choice, but it is still an open question if it is the best choice. The SOT embedding vector is a vector of 768 elements, so there can be a better way to construct a more suitable vector for SOT of negative prompts.
