@@ -4,22 +4,22 @@ Please wait...
 
 # Abstract
 
-The Start-Of-Text token is usually considered to be just a placeholder in the text embeddings in Stable Diffusion image generation, and the text model always generates the same embedding vector no matter what the input text is. However, I recently found that manually changing the content of the vector in the negative prompt significantly improves the generated image quality.
+The Start-Of-Text token is just a placeholder in the tokenizer output for an input text of Stable Diffusion image generation, and the same embedding vector is always generated for the token no matter what the input text is. However, I recently found that manually changing the content of the Start-Of-Text embedding vector in the negative prompt significantly improves the generated image quality.
 
 # Background
 
 ## Text model and text embeddings
 
 [Stable Diffusion](https://github.com/Stability-AI/stablediffusion) image generation uses the [CLIP text model](https://openai.com/blog/clip/) to encode prompts and negative prompts into text embeddings.
-The model first tokenize the input text into tokens that start from the Start-Of-Text token (hereinafter "SOT"), and then generates a list of embedding vectors whose number is the same as the number of the tokens.
+The model first tokenize the input text into a token list that starts from the Start-Of-Text token (hereinafter "SOT"), and then generates an embedding vector list that has the same number of embedding vectors as the number of the tokens.
 
 | Prompt, tokens, and text embeddings |
 |-|
 |<img src="https://user-images.githubusercontent.com/118838049/217687005-99cd7067-bdc8-48d5-88d1-3837fde1c3ad.png" width=640px>|
 
-Stable Diffusion uses the entire list of vectors as its input instead of a pooled vector, i.e., a vector whose index in the embedding vector list is the index of the End-Of-Text token in the input token list. That means that the text embeddings fed into Stable Diffusion image generation contain the embedding vector for SOT whose value is always the same.
+Stable Diffusion uses the entire list of vectors as its input instead of a pooled vector, i.e., a vector whose index in the embedding vector list is the index of the End-Of-Text token in the input token list. That means that the text embeddings fed into Stable Diffusion image generation contain the SOT embedding vector, whose value is always the same.
 
-In usual settings of machine learning techniques, a feature that always has the same value is meaningless and better to be removed from the model. But it remains unclear if the embedding vector for SOT is really meaningless for Stable Diffusion image generation.
+In usual settings of machine learning technology, a feature that always has the same value is meaningless and better to be removed from the model. But it remains unclear if the SOT embedding vector is really meaningless for Stable Diffusion image generation.
 
 ## Negative prompts and classifier-free guidance
 
@@ -70,7 +70,7 @@ Experiment #2 leads to another question as to exactly what part of the embedding
 
 Here changing SOT causes a dramatic change in the image generation. Multiplying SOT by 0.6 generates an image similar to the one by multiplying the whole embedding tensor by 0.6. And making SOT zero changes the generated image completely. From the result, it becomes clear that SOT of the negative prompt has significant impact on the image generation.
 
-# Discussion
+# Conclusion and further discussion
 
 ## Why does SOT matter?
 
