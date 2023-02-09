@@ -13,9 +13,8 @@ The CLIP text model generates a list of embedding vectors whose number is the sa
 
 | Figure 1. Prompt, tokens, and text embeddings |
 |-|
-|<img src="https://user-images.githubusercontent.com/118838049/217575667-994d0352-f9f8-4038-a6bf-d81b67e83726.png" width=640px>|
+|<img src="https://user-images.githubusercontent.com/118838049/217687005-99cd7067-bdc8-48d5-88d1-3837fde1c3ad.png" width=640px>|
 
-
-Stable Diffusion uses the entire list of vectors as its input instead of a pooled vector, i.e., a vector whose position in the embedding vector list is the position of the End-Of-Text token in the input token list. That means that the text embedding input to Stable Diffusion image generation contains the embedding vector for Start-Of-Text whose value is always the same.
+Stable Diffusion uses the entire list of vectors as its input instead of a pooled vector, i.e., a vector whose index in the embedding vector list is the index of the End-Of-Text token in the input token list. That means that the text embedding input to Stable Diffusion image generation contains the embedding vector for Start-Of-Text whose value is always the same.
 
 In usual settings of machine learning techniques, a feature that always has the same value is meaningless and better to be removed from the model. But is the embedding vector for Start-Of-Token really meaningless too?
