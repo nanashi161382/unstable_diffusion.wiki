@@ -13,13 +13,13 @@ The Start-Of-Text token is usually considered to be just a placeholder in the te
 [Stable Diffusion](https://github.com/Stability-AI/stablediffusion) image generation uses the [CLIP text model](https://openai.com/blog/clip/) to encode prompts and negative prompts into text embeddings.
 The model first tokenize the input text into tokens that start from the Start-Of-Text token (hereinafter "SOT"), and then generates a list of embedding vectors whose number is the same as the number of the tokens.
 
-| Figure 1. Prompt, tokens, and text embeddings |
+| Prompt, tokens, and text embeddings |
 |-|
 |<img src="https://user-images.githubusercontent.com/118838049/217687005-99cd7067-bdc8-48d5-88d1-3837fde1c3ad.png" width=640px>|
 
 Stable Diffusion uses the entire list of vectors as its input instead of a pooled vector, i.e., a vector whose index in the embedding vector list is the index of the End-Of-Text token in the input token list. That means that the text embeddings fed into Stable Diffusion image generation contain the embedding vector for SOT whose value is always the same.
 
-In usual settings of machine learning techniques, a feature that always has the same value is meaningless and better to be removed from the model. But it remains unclear if the embedding vector for Start-Of-Token is really meaningless for Stable Diffusion image generation.
+In usual settings of machine learning techniques, a feature that always has the same value is meaningless and better to be removed from the model. But it remains unclear if the embedding vector for SOT is really meaningless for Stable Diffusion image generation.
 
 ## Negative prompts and classifier-free guidance
 
@@ -69,3 +69,13 @@ Experiment #2 leads to another question as to exactly what part of the embedding
 | ![30_girl_sot_mono_000_1334630829_0](https://user-images.githubusercontent.com/118838049/217833741-59586ec9-be71-46b6-8788-75b864d3c09c.png) | ![33_girl_sot_mono_p06_1334630829_0](https://user-images.githubusercontent.com/118838049/217833801-81c36aa2-89e2-432c-851e-44d677b55b29.png) |
 
 Here changing SOT causes a dramatic change in the image generation. Multiplying SOT by 0.6 generates an image similar to the one by multiplying the whole embedding tensor by 0.6. And making SOT zero changes the generated image completely. From the result, it becomes clear that SOT of the negative prompt has significant impact on the image generation.
+
+# Discussion
+
+## Why does SOT matter?
+
+As mentioned in the background section, the embedding vector for SOT is always the same for any input texts, and thus considered to be meaningless or unnecessary for a model. But in reality, it behaves as a key to generate better quality images. Why?
+
+Here are my hypothesis.
+
+It is partly because of how CFG works. CFG guides image generation so as to move further away from the unconditioned image, so theoretically, if the unconditioned image is more broken, the image generation is guided towards a more "unbroken" image.
