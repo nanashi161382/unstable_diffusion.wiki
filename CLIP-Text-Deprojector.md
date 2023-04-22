@@ -80,3 +80,16 @@ In general, I can see some details are lost with CLIP Text Deprojector, but over
 # How to use
 
 CLIP Text Deprojector is already in the head of [pipeline_layered_diffusion.py](https://github.com/nanashi161382/unstable_diffusion/blob/main/pipeline_layered_diffusion.py) and the model is uploaded to [Hugging Face repository](https://huggingface.co/nanashi161382/clip-text-deprojector).
+
+Here is a code snippet indicating how to set up CLIP Text Deprojector in Layered Diffusion Pipeline.
+
+```python
+# Set up the Layered Diffusion pipeline as usual.
+# See https://github.com/nanashi161382/unstable_diffusion for the details.
+
+deprojector = CLIPTextDeprojector.from_pretrained("nanashi161382/clip-text-deprojector")
+pipe.text_model.SetDeprojector(deprojector)
+pipe.text_model.UseDeprojector()
+
+# Generate images as usual.
+```
